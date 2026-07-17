@@ -79,13 +79,46 @@ The directory is created automatically if it doesn't exist.
 
 ## Why Google Cloud Shell?
 
-Google Cloud Shell provides authenticated port forwarding.
+GCloud-Drop is designed to be used with **Google Cloud Shell's built-in authenticated port forwarding**.
 
-The generated URL only works for users authenticated with the Google account that owns the Cloud Shell session. Anyone opening the URL without authentication will be redirected to Google's sign-in page.
+Start the server:
 
-This makes it convenient for securely accessing your personal upload server during development and testing.
+```bash
+php -c php.ini -S 0.0.0.0:8080
+```
+
+Then obtain your private Cloud Shell URL:
+
+```bash
+echo "🌐 https://8080-${WEB_HOST}"
+```
+
+The generated URL is protected by Google authentication. Users must be signed in with the appropriate Google account before they can access your Cloud Shell service.
+
+### ⚠️ Do NOT use public tunneling services
+
+Avoid exposing this application through services such as:
+
+- Cloudflare Tunnel
+- ngrok
+- localhost.run
+- Any other public tunnel or reverse proxy
+
+Doing so may expose your upload server to anyone who obtains the public URL, allowing unrestricted file uploads and unnecessary storage consumption.
+
+Google Cloud Shell's authenticated port forwarding is the recommended and intended way to use this project.
 
 ---
+
+## Disclaimer
+
+GCloud-Drop is provided as a lightweight utility for **personal development, testing, and experimentation** on your own Google Cloud Shell instance.
+
+By using this project, you acknowledge that you understand the risks associated with running a file upload service. You are solely responsible for how and where you deploy it.
+
+The developer **is not responsible** for any data loss, misuse, unauthorized access, or damages resulting from the use or deployment of this software.
+---
+
 
 ## Notes
 
@@ -96,18 +129,6 @@ This makes it convenient for securely accessing your personal upload server duri
 - No application-level file type restrictions.
 - Storage statistics are shown directly in the interface.
 - Optimized for desktop and mobile browsers.
-
----
-
-## ⚠️ Disclaimer
-
-**GCloud-Drop is intended for personal development, testing, and experimentation inside your own Google Cloud Shell environment.**
-
-It is **not** designed or hardened for deployment on public-facing servers.
-
-Although Google Cloud Shell protects access through authenticated port forwarding, deploying this application on an unrestricted web server could allow arbitrary file uploads and consume server storage.
-
-If you intend to expose an upload server publicly, additional security measures such as authentication, file validation, upload limits, rate limiting, and malware scanning should be implemented.
 
 ---
 
